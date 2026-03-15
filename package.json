@@ -1,0 +1,15 @@
+{
+  "name": "roshi",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n appview,web -c blue,green \"npm run dev -w packages/appview\" \"npm run dev -w packages/web\"",
+    "lex-gen": "bash scripts/lex-gen.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.7.0"
+  }
+}

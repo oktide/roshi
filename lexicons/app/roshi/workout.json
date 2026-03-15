@@ -1,0 +1,151 @@
+{
+  "lexicon": 1,
+  "id": "app.roshi.workout",
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["activityType", "details", "createdAt"],
+        "properties": {
+          "activityType": {
+            "type": "string",
+            "knownValues": ["weightlifting", "cardio", "swimming", "judo", "bjj"]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 256,
+            "maxGraphemes": 128
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2048,
+            "maxGraphemes": 1024
+          },
+          "details": {
+            "type": "union",
+            "refs": [
+              "#weightliftingDetails",
+              "#cardioDetails",
+              "#swimmingDetails",
+              "#martialArtsDetails"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "weightliftingDetails": {
+      "type": "object",
+      "required": ["exercises"],
+      "properties": {
+        "exercises": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#exercise"
+          }
+        }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "required": ["name", "sets"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 128,
+          "maxGraphemes": 64
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#exerciseSet"
+          }
+        }
+      }
+    },
+    "exerciseSet": {
+      "type": "object",
+      "required": ["reps"],
+      "properties": {
+        "reps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weightGrams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "cardioDetails": {
+      "type": "object",
+      "required": ["durationSeconds"],
+      "properties": {
+        "durationSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "distanceMeters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paceSecondsPerKm": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "swimmingDetails": {
+      "type": "object",
+      "required": ["durationSeconds"],
+      "properties": {
+        "durationSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "distanceMeters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "laps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strokeStyle": {
+          "type": "string",
+          "knownValues": ["freestyle", "backstroke", "breaststroke", "butterfly", "mixed"]
+        }
+      }
+    },
+    "martialArtsDetails": {
+      "type": "object",
+      "required": ["durationSeconds"],
+      "properties": {
+        "durationSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "techniqueNotes": {
+          "type": "string",
+          "maxLength": 2048,
+          "maxGraphemes": 1024
+        }
+      }
+    }
+  }
+}

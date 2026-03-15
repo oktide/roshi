@@ -1,0 +1,13 @@
+{
+  "name": "@roshi/common",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": {
+    "lex-gen": "lex build --lexicons ../../lexicons --out ./src/lexicon --override --importExt=\"\""
+  },
+  "dependencies": {
+    "@atproto/lex": "^0.0.10"
+  }
+}
